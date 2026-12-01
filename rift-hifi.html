@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>RIFT</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f1ee;--card:#fff;--ink:#1a1e24;--mute:#606a75;--line:#dcdfe3;--acc:#d9480f;--acc2:#b83f0a;--g:#1f7a45;--gl:#e4f3ea;--y:#b3760a;--yl:#fdf0d4;--r:#cf3027;--rl:#fde8e6;--b:#1c6fa8;--bl:#e5f1fa;--wire:#eef0f2;--sh:0 1px 2px rgba(20,20,20,.04),0 10px 24px -8px rgba(20,20,20,.12);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--card:#171b21;--ink:#eceef1;--mute:#97a0ab;--line:#2b323c;--wire:#1f252c;--gl:#113222;--yl:#2c2308;--rl:#301311;--bl:#0f2738;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 24px -8px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--card);display:flex;flex-direction:column;position:relative;box-shadow:var(--sh)}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:5;gap:10px}
+header .brand{font-weight:800;color:var(--acc);font-size:21px;letter-spacing:-.02em}
+header button{background:none;border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;padding:6px 2px;display:flex;align-items:center;gap:6px}
+header .hr{display:flex;gap:8px;align-items:center}
+.gbtn{border:1.5px solid var(--line)!important;border-radius:999px;padding:6px 12px!important;font-size:13px!important;font-weight:700}
+.cbtn{color:var(--b)!important;font-size:13px!important}
+.strip{display:flex;gap:8px;align-items:center;padding:9px 18px;background:var(--gl);color:var(--g);font-weight:700;font-size:13px}
+main{flex:1;padding:18px;display:flex;flex-direction:column;gap:14px;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font-size:23px;margin:0;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--sh)}
+.status{border-radius:20px;padding:30px 16px;text-align:center;color:#fff;box-shadow:var(--sh)}
+.status.safe{background:linear-gradient(160deg,#2a9a5c,var(--g))}.status.warn{background:linear-gradient(160deg,#dba41e,var(--y));color:#2a1d00}.status.danger{background:linear-gradient(160deg,#e3453a,var(--r))}
+.status .big{font-size:30px;font-weight:800;display:block;letter-spacing:-.01em}
+.status .sub{opacity:.92;font-weight:600;font-size:14px}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:1.5px solid var(--ink);border-radius:13px;background:var(--card);color:var(--ink);padding:13px 4px;font:inherit;font-weight:700;cursor:pointer;text-align:center;transition:transform .08s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 16px -4px rgba(217,72,15,.5)}
+.btn.block{width:100%}
+.loc{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--card);cursor:pointer;font-weight:700;box-shadow:var(--sh)}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,.btn:focus-visible,.chip:focus-visible,[data-go]:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+textarea{min-height:90px;resize:vertical}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;color:#fff}
+.pill.g{background:var(--g)}.pill.r{background:var(--r)}.pill.y{background:var(--y);color:#fff}
+.chip{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;background:var(--card);cursor:pointer;font-weight:700;color:var(--ink);transition:transform .08s}
+.chip:active{transform:scale(.96)}
+.chip.on{border-color:var(--acc);color:var(--acc);border-width:2px;background:var(--rl)}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1.5px solid var(--ink)}
+.seg button{flex:1;border:0;background:none;padding:11px 0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.bars .b{width:100%;border-radius:6px 6px 0 0;background:#9aa3ae;transition:height .3s ease}
+.bars .b.peak{background:var(--r)}
+.muted{color:var(--mute);font-size:14px}
+.mutedc{color:var(--mute);font-size:13px;text-align:center}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+nav button{flex:1;background:none;border:0;padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px));font:inherit;font-size:11px;font-weight:700;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--acc)}
+nav svg{width:22px;height:22px}
+.result{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;box-shadow:var(--sh)}
+.result.sel{border-color:var(--acc);border-width:2px}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;flex:1;justify-content:center}
+.check{width:76px;height:76px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 20px -6px rgba(31,122,69,.6)}
+.note{border:1.5px solid var(--b);background:var(--bl);border-radius:14px;padding:11px 13px;font-size:13px}
+.map{position:relative;height:280px;border-radius:16px;background:repeating-linear-gradient(45deg,var(--card),var(--card) 10px,var(--wire) 10px,var(--wire) 11px);border:1px solid var(--line);overflow:hidden}
+.zone{position:absolute;border-radius:45%;background:var(--r);opacity:.35}
+.pin{position:absolute;width:38px;height:38px;border-radius:999px 999px 999px 0;transform:translate(-50%,-100%) rotate(-45deg);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3);border:2px solid #fff}
+.pin span{transform:rotate(45deg);font-size:16px}
+.pin.g{background:var(--g)}.pin.r{background:var(--r)}.pin.b{background:var(--b)}
+.alert{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:13px;cursor:pointer;box-shadow:var(--sh)}
+.alert.read{opacity:.55}
+.ic{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;color:#fff}
+.council{border:1.5px solid var(--y);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.council.done{border-color:var(--g);opacity:.7}
+</style></head><body><div id="app"></div>
+<script>
+const EN={home:'Home',map:'Map',alerts:'Alerts',past:'Past floods',change:'Change ▾',verif:'Verified by Village Council',
+safe:['NO FLOOD RISK','Water is low. Nothing to do right now.'],warn:['FLOOD WARNING','The creek is rising. Be ready to move.'],danger:['FLOOD DANGER','Water is rising fast. Leave now and go to a shelter with room.'],
+what:'What do I do?',doThese:'Do these 4 things',a1:'Move to high ground',a2:'Take papers and medicine',a3:'Bring kids, elders and pets',a4:'Go to Community Center · 8 min walk'};
+const ES={home:'Inicio',map:'Mapa',alerts:'Alertas',past:'Historial',change:'Cambiar ▾',verif:'Verificado por el Consejo del Pueblo',
+safe:['SIN RIESGO','El agua está baja. No hay nada que hacer.'],warn:['ALERTA DE INUNDACIÓN','El arroyo está subiendo. Esté listo.'],danger:['PELIGRO DE INUNDACIÓN','El agua sube rápido. Salga ahora a un refugio con espacio.'],
+what:'¿Qué hago?',doThese:'Haga estas 4 cosas',a1:'Vaya a terreno alto',a2:'Lleve papeles y medicinas',a3:'Lleve niños, mayores y mascotas',a4:'Vaya al Centro Comunitario · 8 min'};
+const ICONS={home:'M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z',map:'M9 3L3 5v16l6-2 6 2 6-2V3l-6 2zM9 3v16M15 5v16',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',down:'M6 9l6 6 6-6',check:'M5 12.5l4.5 4.5L19 7.5',globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z',back:'M15 18l-6-6 6-6'};
+function ic(n,sz,col,sw){return `<svg width="${sz||20}" height="${sz||20}" viewBox="0 0 24 24" fill="none" stroke="${col||'currentColor'}" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n]}"/></svg>`}
+const AREAS={Succotash:{status:'safe'},'Cotton Tree':{status:'safe'},'San Ignacio':{status:'warn'},'Santiago Juan':{status:'danger'}};
+const ROADS={Succotash:0,'Cotton Tree':0,'San Ignacio':2,'Santiago Juan':3};
+const SHELTERS=[{name:'Community Center',status:'open',pct:45,walk:8},{name:'Church Hill',status:'full',pct:100,walk:3}];
+const SOURCES=['Creek','River','Road'];const RANGES=['Now','Last 24h','Season'];
+const DATA={Creek:{Now:[.4,.5,.6,.9],'Last 24h':[.3,.4,.5,.7,.9,1.1,1.0,.8],Season:[.5,.8,.7,1.1,.9,2.1]},
+River:{Now:[.6,.6,.8,1.0],'Last 24h':[.5,.6,.7,.9,1.0,1.2,1.1,.9],Season:[.6,.7,.9,1.0,1.2,1.8]},
+Road:{Now:[.1,.2,.3,.4],'Last 24h':[.1,.1,.2,.3,.4,.5,.4,.3],Season:[.2,.3,.3,.5,.6,1.3]}};
+const LABELS={Now:['6am','9am','12pm','3pm'],'Last 24h':['12a','3a','6a','9a','12p','3p','6p','9p'],Season:['Jun','Jul','Aug','Sep','Oct','Nov']};
+let S={view:'home',area:'Succotash',search:'',source:'Creek',range:'Season',sel:null,lang:'en',read:[],
+report:{type:'Water',sev:'A lot',note:''},reports:[],
+councilPosts:[{id:1,ic:'💧',t:'Water rising near River Street',q:'Water is up to the second step.',done:false},{id:2,ic:'🚧',t:'Road partly blocked',q:'A tree fell across the road.',done:false}],
+alertsList:[{id:1,ic:'⚠️',col:'var(--y)',t:'FLOOD WARNING',sub:'San Ignacio · 5 min ago',d:'The creek is rising. Be ready to move.'},{id:2,ic:'🏫',col:'var(--g)',t:'COMMUNITY CENTER OPEN',sub:'Village Council · 20 min ago',d:'Room for families and elders.'},{id:3,ic:'🚧',col:'var(--r)',t:'ROAD PARTLY BLOCKED',sub:'Confirmed · 12 min ago',d:'Do not walk here.'}]};
+const T=()=>S.lang==='es'?ES:EN;
+const el=id=>document.getElementById(id);
+function go(v){S.view=v;render();window.scrollTo(0,0)}
+function statusLabel(s){return s==='safe'?[ic('check',26,'#fff'),T().safe]:s==='warn'?[ic('bell',26,'#fff'),T().warn]:[ic('bell',26,'#fff'),T().danger]}
+function strip(){return `<div class="strip">${ic('check',16,'currentColor',2.5)} ${S.lang==='es'?'Funciona sin internet':'Works without internet'}</div>`}
+function header(back){return `<header>${back?`<button data-go="${back}">${ic('back',20)} ${S.lang==='es'?'Atrás':'Back'}</button>`:`<span class="brand">RIFT</span>`}
+<div class="hr">${back?'':`<button class="gbtn" data-act="lang">${ic('globe',16)} ${S.lang==='en'?'EN':'ES'}</button><button class="cbtn" data-go="council">Council ▸</button>`}</div></header>`}
+function nav(a){const items=[['home','home',T().home],['map','map',T().map],['alerts','bell',T().alerts],['past','chart',T().past]];
+return `<nav>${items.map(([v,i,l])=>`<button class="${v===a?'on':''}" data-go="${v}">${ic(i,22,v===a?'var(--acc2)':'var(--mute)',v===a?2.4:2)}${l}</button>`).join('')}</nav>`}
+function views(){
+const a=AREAS[S.area],[icon,[lbl,sub]]=statusLabel(a.status),verifiedCount=S.councilPosts.filter(p=>p.done).length;
+if(S.view==='home')return header()+strip()+`<main>
+ <div class="loc" data-go="chooseArea">${ic('pin',18,'var(--acc2)')} ${S.area} <span class="muted">${T().change}</span></div>
+ <div class="status ${a.status}"><span class="big">${icon} ${lbl}</span><span class="sub">${sub}</span></div>
+ ${a.status!=='safe'?`<button class="btn primary block" data-go="whatToDo">${T().what}</button>`:''}
+ <div class="row"><button class="btn" data-go="shelters">🏫 Shelters</button><button class="btn" data-go="route">🛣 Routes</button><button class="btn" data-go="report1">📢 Report</button></div>
+ <div class="card"><b style="color:var(--b);display:flex;gap:6px;align-items:center">${ic('shield',18,'var(--b)')} ${T().verif}</b><div class="muted" style="margin-top:4px">${sub}</div></div>
+ <div class="row" style="gap:8px"><div class="card" style="flex:1;text-align:center;padding:10px"><b style="font-size:20px">${S.reports.length}</b><div class="muted" style="font-size:12px">reports sent</div></div>
+ <div class="card" style="flex:1;text-align:center;padding:10px"><b style="font-size:20px;color:var(--g)">${verifiedCount}</b><div class="muted" style="font-size:12px">verified today</div></div></div>
+</main>${nav('home')}`;
+if(S.view==='chooseArea'){const list=Object.keys(AREAS).filter(n=>n.toLowerCase().includes(S.search.toLowerCase()));
+ return header('home')+`<main><h1>Choose an area</h1><input type="text" id="search" placeholder="Search for a village or town" value="${S.search}">
+ <div style="display:flex;flex-direction:column;gap:10px">${list.length?list.map(n=>{const st=AREAS[n].status;return `<div class="result ${n===S.area?'sel':''}" data-area="${n}">${ic('pin',18,'var(--acc2)')} ${n} <span class="pill ${st==='warn'?'y':st}">${st==='safe'?'SAFE':st==='warn'?'WARNING':'DANGER'}</span></div>`}).join(''):'<p class="muted">No matches. Try another spelling.</p>'}</div>
+ <p class="muted">Every place shows its status with a color and a word.</p></main>`}
+if(S.view==='whatToDo')return header('home')+strip()+`<main>
+ <div class="card" style="background:var(--r);color:#fff;text-align:center;font-weight:800">⛔ DANGER · Leave now</div>
+ <h1>${T().doThese}</h1>
+ ${[['⬆️',T().a1],['🎒',T().a2],['👨‍👩‍👧',T().a3],['🏫',T().a4]].map(([i,t])=>`<div class="card" style="display:flex;gap:12px;align-items:center"><span style="font-size:22px">${i}</span><b>${t}</b></div>`).join('')}
+ <button class="btn primary block" data-go="route">Show safe route</button>
+</main>`;
+if(S.view==='shelters')return header('home')+strip()+`<main><h1>Shelters near you</h1><p class="muted">Open shelters are listed first.</p>
+ ${SHELTERS.map(s=>`<div class="card"><div style="display:flex;justify-content:space-between"><b>🏫 ${s.name}</b><span class="pill ${s.status==='open'?'g':'r'}">${s.status.toUpperCase()}</span></div>
+ <div style="height:8px;background:var(--wire);border-radius:4px;margin:8px 0;overflow:hidden"><div style="height:100%;width:${s.pct}%;background:${s.status==='open'?'var(--g)':'var(--r)'}"></div></div>
+ 🚶 ${s.walk} min walk</div>`).join('')}
+ <button class="btn primary block" data-go="route">Show safe route</button></main>`;
+if(S.view==='route')return header('home')+strip()+`<main><h1>Your safe way</h1>
+ ${[['You are here','Near Main Street shop',''],['Church Hill','3 min · Walk past, do not stop','r:FULL'],['Avoid: flooded road','River Street. Do not walk here.','r:DANGER'],['Community Center','8 min walk · Room for families and elders','g:OPEN']].map(([t,s,p])=>`<div class="card" style="${p.startsWith('r')?'border-color:var(--r);border-width:2px':''}"><b>${t}</b><div class="muted">${s}</div>${p?`<span class="pill ${p[0]}">${p.split(':')[1]}</span>`:''}</div>`).join('')}
+ <button class="btn block" data-go="report1">📢 Report a hazard</button></main>`;
+if(S.view==='report1')return header('route')+`<main><h1>What do you see?</h1>
+ <div class="row">${['Water','Road'].map(t=>`<button class="chip ${S.report.type===t?'on':''}" data-set="type:${t}" style="flex:1;justify-content:center">${t==='Water'?'💧':'🚧'} ${t}</button>`).join('')}</div>
+ <div class="row">${['Help','Power'].map(t=>`<button class="chip ${S.report.type===t?'on':''}" data-set="type:${t}" style="flex:1;justify-content:center">${t==='Help'?'🆘':'⚡'} ${t}</button>`).join('')}</div>
+ <p class="muted" style="margin:0">How bad is it?</p>
+ <div class="row">${['A little','A lot','Dangerous'].map(t=>`<button class="chip ${S.report.sev===t?'on':''}" data-set="sev:${t}" style="flex:1;justify-content:center">${t}</button>`).join('')}</div>
+ <div class="note">📍 Your spot: Near Main Street shop — added for you, no typing needed.</div>
+ <button class="btn primary block" data-go="report2">Next: add details</button></main>`;
+if(S.view==='report2')return header('report1')+`<main><h1>Add details</h1><p class="muted">Optional. Skip if you are in a hurry.</p>
+ <div class="chip" style="font-weight:700;cursor:default">${S.report.type==='Water'?'💧':S.report.type==='Road'?'🚧':S.report.type==='Help'?'🆘':'⚡'} ${S.report.type} · ${S.report.sev}</div>
+ <textarea id="note" placeholder="Tell us what you see…">${S.report.note}</textarea>
+ <div class="row" style="flex-wrap:wrap;gap:8px">${['Water at my door','Road is under water','People need help','Power is out'].map(t=>`<button class="chip" data-note="${t}" style="flex:1 1 45%">${t}</button>`).join('')}</div>
+ <button class="btn primary block" data-act="send">Send report</button>
+ <button class="btn block" data-act="send">Skip details and send</button></main>`;
+if(S.view==='report3'){const r=S.reports[S.reports.length-1];return header()+`<main><div class="center">
+ <div class="check">${ic('check',32,'#fff',3)}</div><h1>Report saved</h1>
+ <p class="muted">It will send when signal returns. A council member will check it.</p>
+ <div class="card" style="text-align:left;width:100%"><b>${r.type} · ${r.sev}</b>${r.note?`<div class="muted">“${r.note}”</div>`:''}<div class="muted">Near Main Street shop</div></div>
+ <span class="pill y">WAITING FOR COUNCIL</span></div>
+ <button class="btn primary block" data-go="home">Back to home</button>
+ <button class="btn block" data-go="report1">Make another report</button></main>`}
+if(S.view==='past'){const d=DATA[S.source][S.range],max=Math.max(...d);
+ return header()+strip()+`<main><h1>${T().past}</h1>
+ <div class="row">${SOURCES.map(s=>`<button class="chip ${S.source===s?'on':''}" data-set="source:${s}">${s}</button>`).join('')}</div>
+ <div class="seg">${RANGES.map(r=>`<button class="${S.range===r?'on':''}" data-set="range:${r}">${r}</button>`).join('')}</div>
+ <div class="card"><p class="muted" style="margin-top:0">Water level in meters · ${S.source.toLowerCase()}, ${S.range.toLowerCase()} (sample data)</p>
+ <div class="bars">${d.map((v,i)=>`<div class="col" data-peak="${i}"><span class="muted" style="font-size:11px">${v.toFixed(1)}m</span><div class="b ${v===max?'peak':''}" style="height:${v/max*120}px"></div><span class="muted" style="font-size:11px">${LABELS[S.range][i]}</span></div>`).join('')}</div></div>
+ <div class="note">👆 Tap any bar for details. The highest is marked in red.</div></main>${nav('past')}`}
+if(S.view==='peak'){const d=DATA[S.source][S.range],v=d[S.sel],avg=(d.reduce((x,y)=>x+y,0)-v)/(d.length-1),mult=(v/avg).toFixed(1);
+ return header('past')+`<main><h1>${LABELS[S.range][S.sel]} · ${v.toFixed(1)}m</h1>
+ <div class="card">This reading was <b>${mult}×</b> higher than the average of the other readings shown.</div>
+ <div class="card"><b>${S.area} area</b><div class="muted">Roads cut off: ${ROADS[S.area]}</div><div class="muted">Shelters used: ${SHELTERS.filter(s=>s.status==='open').length}</div></div>
+ <button class="btn primary block" data-go="summary">Make planning summary</button></main>`}
+if(S.view==='summary'){const open=SHELTERS.filter(s=>s.status==='open').length,d=DATA[S.source][S.range],v=S.sel!=null?d[S.sel]:Math.max(...d);
+ return header('peak')+`<main><h1>Planning summary</h1>
+ <div class="card"><b>Evacuation planning</b><div class="muted">Based on a ${v.toFixed(1)}m ${S.source.toLowerCase()} reading in ${S.area}.</div></div>
+ <div class="row"><div class="card" style="flex:1;text-align:center"><div style="font-size:34px;font-weight:800;color:var(--r)">${ROADS[S.area]}</div>roads to avoid</div>
+ <div class="card" style="flex:1;text-align:center"><div style="font-size:34px;font-weight:800;color:var(--g)">${open}</div>shelters to use</div></div>
+ <button class="btn primary block" data-go="past">Done · back to past floods</button></main>`}
+if(S.view==='map')return header()+strip()+`<main><h1>Hazard map</h1>
+ <div class="map"><div class="zone" style="left:15%;top:25%;width:55%;height:40%"></div>
+ <div class="pin g" style="left:20%;top:30%" data-pin="s"><span>🏫</span></div>
+ <div class="pin r" style="left:55%;top:40%" data-pin="r"><span>🚧</span></div>
+ <div class="pin b" style="left:35%;top:62%" data-pin="y"><span>📍</span></div></div>
+ <div id="pininfo">${S.pin?pinInfo(S.pin):'<p class="mutedc">Tap a pin to see details.</p>'}</div></main>${nav('map')}`;
+if(S.view==='alerts')return header()+strip()+`<main><h1>Alerts</h1>
+ ${S.alertsList.map(a=>`<div class="alert ${S.read.includes(a.id)?'read':''}" data-alert="${a.id}"><div class="ic" style="background:${a.col}">${a.ic}</div><div style="flex:1"><b>${a.t}</b><div class="muted">${a.sub}</div>${S.read.includes(a.id)?`<div class="muted" style="margin-top:4px">${a.d}</div>`:''}</div></div>`).join('')}
+ <p class="mutedc">Tap an alert to expand it.</p></main>${nav('alerts')}`;
+if(S.view==='council'){return header('home')+`<main><h1>Council view</h1><p class="muted">Confirm reports from residents before they show as verified.</p>
+ ${S.councilPosts.map(p=>p.done?`<div class="council done"><div style="display:flex;gap:10px;align-items:center">${p.ic}<b>${p.t}</b></div><span class="pill g">${ic('check',14,'#fff',3)} CONFIRMED</span></div>`
+ :`<div class="council"><div style="display:flex;gap:10px;align-items:center">${p.ic}<b>${p.t}</b></div><div class="muted">“${p.q}”</div><button class="btn primary block" data-confirm="${p.id}">Confirm — mark verified</button></div>`).join('')}
+ </main>`}
+}
+function pinInfo(k){return k==='s'?'<div class="note">🏫 Community Center — Open, plenty of room.</div>':k==='r'?'<div class="note" style="border-color:var(--r);background:var(--rl)">🚧 River Street — blocked, confirmed 12 min ago.</div>':'<div class="note" style="border-color:var(--b)">📍 You are here — Near Main Street shop.</div>'}
+function render(){el('app').innerHTML=views()}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const ar=e.target.closest('[data-area]');if(ar){S.area=ar.dataset.area;go('home');return}
+ const st=e.target.closest('[data-set]');if(st){const[k,v]=st.dataset.set.split(':');S[k]=v;render();return}
+ const nt=e.target.closest('[data-note]');if(nt){S.report.note=(S.report.note?S.report.note+'. ':'')+nt.dataset.note;render();return}
+ const pk=e.target.closest('[data-peak]');if(pk){S.sel=+pk.dataset.peak;go('peak');return}
+ const pin=e.target.closest('[data-pin]');if(pin){S.pin=pin.dataset.pin;el('pininfo').innerHTML=pinInfo(S.pin);return}
+ const al=e.target.closest('[data-alert]');if(al){const id=+al.dataset.alert;if(!S.read.includes(id))S.read.push(id);render();return}
+ const cf=e.target.closest('[data-confirm]');if(cf){const p=S.councilPosts.find(x=>x.id==+cf.dataset.confirm);if(p)p.done=true;render();return}
+ const act=e.target.closest('[data-act]');if(act){if(act.dataset.act==='lang'){S.lang=S.lang==='en'?'es':'en';render();return}
+  if(act.dataset.act==='send'){S.report.note=el('note')?el('note').value:S.report.note;S.reports.push({...S.report});S.report={type:'Water',sev:'A lot',note:''};go('report3');return}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){const p=e.target.selectionStart;S.search=e.target.value;render();const s=el('search');s.focus();s.setSelectionRange(p,p)}});
+render();
+</script></body></html>
