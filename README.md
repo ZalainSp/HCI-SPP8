@@ -101,8 +101,6 @@ curl -L --output cloudflared.deb https://github.com/cloudflare/cloudflared/relea
 Install it
 ```bash
 sudo dpkg -i cloudflared.deb
-
-cloudflared tunnel --url http://localhost:8080
 ```
 
 Point it to webapp port
