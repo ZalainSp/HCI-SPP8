@@ -6,10 +6,10 @@ const props = defineProps({
 })
 
 const tones = {
-  default: { active: 'border-2 border-acc bg-dangerl text-acc', idle: 'border-line bg-card text-ink' },
-  ok: { active: 'border-2 border-ok bg-ok text-white', idle: 'border-ok/50 bg-card text-ok' },
-  warn: { active: 'border-2 border-warn bg-warn text-white', idle: 'border-warn/50 bg-card text-warn' },
-  danger: { active: 'border-2 border-danger bg-danger text-white', idle: 'border-danger/50 bg-card text-danger' },
+  default: { active: 'border-2 border-acc bg-dangerl text-acc', idle: 'border-[1.5px] border-line bg-card text-ink' },
+  ok: { active: 'border-2 border-ok bg-ok text-white', idle: 'border-[1.5px] border-ok bg-card text-ok' },
+  warn: { active: 'border-2 border-warn bg-warn text-[#2a1d00]', idle: 'border-[1.5px] border-warn bg-card text-[#8a6200]' },
+  danger: { active: 'border-2 border-danger bg-danger text-white', idle: 'border-[1.5px] border-danger bg-card text-danger' },
 }
 </script>
 <template>
@@ -17,9 +17,10 @@ const tones = {
     :is="tag"
     :type="tag === 'button' ? 'button' : undefined"
     :aria-pressed="tag === 'button' ? active : undefined"
-    class="inline-flex items-center justify-center rounded-full border-[1.5px] px-[15px] py-[9px] font-bold transition-transform active:scale-[.96]"
-    :class="(tones[tone] || tones.default)[active ? 'active' : 'idle']"
+    class="flex min-h-11 items-center justify-center p-[3.5px] align-middle transition-transform active:scale-[.97]"
   >
-    <slot />
+    <span class="flex h-[37px] w-full items-center justify-center rounded-full px-[15px] text-[14px] font-bold" :class="(tones[tone] || tones.default)[active ? 'active' : 'idle']">
+      <slot />
+    </span>
   </component>
 </template>

@@ -7,5 +7,5 @@ const tones = {
 }
 </script>
 <template>
-  <div class="rounded-[14px] border-[1.5px] px-[13px] py-[11px] text-[13px]" :class="tones[tone] || tones.info"><slot /></div>
+  <div class="rounded-[14px] border-[1.5px] px-[13px] py-[11px] text-[13px] leading-snug" :class="tones[tone] || tones.info"><slot /></div>
 </template>

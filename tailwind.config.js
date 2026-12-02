@@ -20,15 +20,20 @@ export default {
         info: 'var(--b)',
         infol: 'var(--bl)',
         wire: 'var(--wire)',
+        map: 'var(--map)',
       },
       boxShadow: {
         card: 'var(--sh)',
+        shell: '0 24px 70px -28px rgba(27, 31, 38, 0.45)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        shell: '430px',
+        shell: '390px',
+      },
+      borderRadius: {
+        frame: '28px',
       },
     },
   },

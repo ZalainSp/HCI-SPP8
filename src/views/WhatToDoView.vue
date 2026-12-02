@@ -13,11 +13,11 @@ const items = [
 ]
 </script>
 <template>
-  <div class="rounded-[14px] bg-danger p-3.5 text-center font-extrabold text-white">⚠ {{ store.t.dangerLeave }}</div>
-  <h1 class="m-0 text-[23px] font-bold tracking-[-0.01em]">{{ store.t.doThese }}</h1>
-  <Card v-for="item in items" :key="item.key" class="flex items-center gap-3">
+  <div class="flex min-h-[54px] items-center justify-center rounded-[14px] bg-danger px-4 text-center text-[17px] font-bold text-white" role="alert">⛔ {{ store.t.dangerLeave }}</div>
+  <h1 class="view-title">{{ store.t.doThese }}</h1>
+  <Card v-for="item in items" :key="item.key" class="flex min-h-[54px] items-center gap-3">
     <span class="text-[22px]" aria-hidden="true">{{ item.icon }}</span>
-    <span class="font-bold">{{ store.t[item.key] }}</span>
+    <span class="text-[16px] font-bold">{{ store.t[item.key] }}</span>
   </Card>
   <ActionButton variant="primary" block @click="router.push('/route')">{{ store.t.showSafeRoute }}</ActionButton>
 </template>

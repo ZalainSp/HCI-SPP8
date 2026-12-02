@@ -9,7 +9,7 @@ import { INITIAL_COUNCIL_POSTS } from '../data/council'
 export const useAppStore = defineStore('app', {
   state: () => ({
     lang: 'en',
-    area: 'Succotash',
+    area: 'Cotton Tree',
     search: '',
     source: 'Creek',
     range: 'Season',
@@ -50,15 +50,29 @@ export const useAppStore = defineStore('app', {
     selectArea(name) {
       if (AREAS[name]) this.area = name
     },
+    setSource(value) {
+      this.source = value
+      this.selectedPeak = null
+    },
+    setRange(value) {
+      this.range = value
+      this.selectedPeak = null
+    },
     setReportField(key, value) {
       this.report[key] = value
     },
     sendReport() {
-      this.reports.push({ ...this.report, location: 'Near Main Street shop' })
+      const location = this.lang === 'es' ? 'Cerca de la tienda de Main Street' : 'Near Main Street shop'
+      this.reports.push({ ...this.report, location })
       this.report = { type: 'Water', severity: 'A lot', note: '' }
     },
     markAlertRead(id) {
       if (!this.readAlerts.includes(id)) this.readAlerts.push(id)
+    },
+    toggleAlert(id) {
+      const i = this.readAlerts.indexOf(id)
+      if (i >= 0) this.readAlerts.splice(i, 1)
+      else this.readAlerts.push(id)
     },
     confirmCouncilPost(id) {
       const post = this.councilPosts.find((p) => p.id === id)

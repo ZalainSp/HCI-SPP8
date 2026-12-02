@@ -4,6 +4,7 @@ import { useAppStore } from '../stores/appStore'
 import ActionButton from '../components/ui/ActionButton.vue'
 import Chip from '../components/ui/Chip.vue'
 import NoteBlock from '../components/ui/NoteBlock.vue'
+import { reportTypeLabel, severityLabel } from '../data/i18n'
 const store = useAppStore()
 const router = useRouter()
 const types = [
@@ -17,10 +18,10 @@ const severities = [
 ]
 </script>
 <template>
-  <h1 class="m-0 text-[23px] font-bold tracking-[-0.01em]">{{ store.t.whatSee }}</h1>
+  <h1 class="view-title">{{ store.t.whatSee }}</h1>
   <div class="grid grid-cols-2 gap-2.5">
     <Chip v-for="item in types" :key="item.value" :active="store.report.type === item.value" @click="store.setReportField('type', item.value)">
-      <span aria-hidden="true">{{ item.icon }} </span>{{ item.value }}
+      <span class="inline-flex items-center gap-1.5"><span aria-hidden="true">{{ item.icon }}</span>{{ reportTypeLabel(item.value, store.lang) }}</span>
     </Chip>
   </div>
   <p class="m-0 text-sm font-semibold text-mute">{{ store.t.howBad }}</p>
@@ -32,7 +33,7 @@ const severities = [
       :tone="sev.tone"
       @click="store.setReportField('severity', sev.value)"
     >
-      {{ sev.value }}
+      {{ severityLabel(sev.value, store.lang) }}
     </Chip>
   </div>
   <NoteBlock>📍 {{ store.t.yourSpot }}</NoteBlock>
