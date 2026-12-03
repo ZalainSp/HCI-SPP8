@@ -20,20 +20,21 @@ export const useAppStore = defineStore('app', {
     reports: [],
     councilPosts: INITIAL_COUNCIL_POSTS.map((p) => ({ ...p })),
     alerts: INITIAL_ALERTS.map((a) => ({ ...a })),
+    shelters: SHELTERS.map((s) => ({ ...s })),
+    areas: Object.fromEntries(Object.entries(AREAS).map(([name, a]) => [name, { ...a }])),
+    reportStatus: 'saved', // 'saved' | 'sent' | 'confirmed'
   }),
   getters: {
     t: (s) => (s.lang === 'es' ? ES : EN),
-    areas: () => AREAS,
     roads: () => ROADS,
-    shelters: () => SHELTERS,
     sources: () => SOURCES,
     ranges: () => RANGES,
     data: () => DATA,
     labels: () => LABELS,
-    currentArea: (s) => AREAS[s.area],
+    currentArea: (s) => s.areas[s.area],
     filteredAreas() {
       const q = this.search.toLowerCase()
-      return Object.keys(AREAS).filter((n) => n.toLowerCase().includes(q))
+      return Object.keys(this.areas).filter((n) => n.toLowerCase().includes(q))
     },
     chartValues() {
       return DATA[this.source][this.range]
@@ -48,7 +49,7 @@ export const useAppStore = defineStore('app', {
       this.lang = this.lang === 'en' ? 'es' : 'en'
     },
     selectArea(name) {
-      if (AREAS[name]) this.area = name
+      if (this.areas[name]) this.area = name
     },
     setSource(value) {
       this.source = value
@@ -61,10 +62,13 @@ export const useAppStore = defineStore('app', {
     setReportField(key, value) {
       this.report[key] = value
     },
-    sendReport() {
+      sendReport() {
       const location = this.lang === 'es' ? 'Cerca de la tienda de Main Street' : 'Near Main Street shop'
+      this.reportStatus = 'saved'
       this.reports.push({ ...this.report, location })
       this.report = { type: 'Water', severity: 'A lot', note: '' }
+      setTimeout(() => { this.reportStatus = 'sent' }, 1500)
+      setTimeout(() => { this.reportStatus = 'confirmed' }, 4000)
     },
     markAlertRead(id) {
       if (!this.readAlerts.includes(id)) this.readAlerts.push(id)
@@ -77,6 +81,15 @@ export const useAppStore = defineStore('app', {
     confirmCouncilPost(id) {
       const post = this.councilPosts.find((p) => p.id === id)
       if (post) post.done = true
+    },
+     setAreaStatus(name, status) {
+      if (this.areas[name]) this.areas[name].status = status
+    },
+    postCouncilUpdate({ area, severity, landmarkIndex, status, pct }) {
+      this.setAreaStatus(area, severity)
+      const shelter = this.shelters[landmarkIndex]
+      if (shelter) { shelter.status = status; shelter.pct = pct }
+      this.councilPosts.unshift({ id: Date.now(), source: 'council', done: true, landmarkIndex, status, pct, severity })
     },
   },
 })

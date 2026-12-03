@@ -29,5 +29,8 @@ const value = computed(() => {
       <div class="mt-1 text-sm font-semibold">{{ store.t.sheltersUse }}</div>
     </Card>
   </div>
-  <ActionButton variant="primary" block @click="router.push('/past')">{{ store.t.donePast }}</ActionButton>
+  <div class="flex gap-2.5">
+    <ActionButton block @click="router.push('/past/saved')">{{ store.t.shareLink }}</ActionButton>
+    <ActionButton variant="primary" block @click="router.push('/past/saved')">{{ store.t.saveOffline }}</ActionButton>
+  </div>
 </template>

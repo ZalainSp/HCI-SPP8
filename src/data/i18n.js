@@ -58,6 +58,8 @@ export const EN = {
   optionalSkip: 'Optional. Skip if you are in a hurry.',
   tellUs: 'Tell us what you see…',
   sendReport: 'Send report',
+  sendNow: 'Send now',
+  addDetailsOptional: 'Add details (optional)',
   skipSend: 'Skip details and send',
   reportSaved: 'Report saved',
   reportSavedBody: 'It will send when signal returns. A council member will check it.',
@@ -103,6 +105,14 @@ export const EN = {
   areaWord: 'area',
   roadsCutOff: 'Roads cut off',
   sheltersUsed: 'Shelters used',
+  postUpdate: 'Post update', pickLandmark: 'Which landmark?', pickCapacity: 'How much room is left?',
+  plenty: 'Plenty of room', someRoom: 'Some room', sendUpdate: 'Send update',
+  updateSentTitle: 'Update sent', updateSentBody: 'Residents now see this as verified by the Village Council.',
+  backToBoard: 'Back to board', shareLink: 'Share link', saveOffline: 'Save offline',
+  planSavedTitle: 'Saved', planSavedBody: 'A copy is saved on this device. It works without internet.',
+  howSerious: 'How serious is it?', whichShelter: 'Which shelter?', howMuchRoom: 'How much room is left?',
+  reviewUpdate: 'Review update', residentsWillSee: 'Residents will see:',
+  dangerWarningPrefix: 'This will alert everyone in', dangerWarningSuffix: 'immediately.', edit: 'Edit',
 }
 
 export const ES = {
@@ -165,6 +175,8 @@ export const ES = {
   optionalSkip: 'Opcional. Omita si tiene prisa.',
   tellUs: 'Cuéntenos qué ve…',
   sendReport: 'Enviar reporte',
+  sendNow: 'Enviar ahora',
+  addDetailsOptional: 'Agregar detalles (opcional)',
   skipSend: 'Omitir detalles y enviar',
   reportSaved: 'Reporte guardado',
   reportSavedBody: 'Se enviará cuando vuelva la señal. Un miembro del consejo lo revisará.',
@@ -210,6 +222,14 @@ export const ES = {
   areaWord: 'área',
   roadsCutOff: 'Calles cortadas',
   sheltersUsed: 'Refugios usados',
+  postUpdate: 'Publicar actualización', pickLandmark: '¿Qué lugar?', pickCapacity: '¿Cuánto espacio queda?',
+  plenty: 'Bastante espacio', someRoom: 'Algo de espacio', sendUpdate: 'Enviar actualización',
+  updateSentTitle: 'Actualización enviada', updateSentBody: 'Los residentes ahora ven esto verificado por el Consejo del Pueblo.',
+  backToBoard: 'Volver al tablero', shareLink: 'Compartir enlace', saveOffline: 'Guardar sin conexión',
+  planSavedTitle: 'Guardado', planSavedBody: 'Se guardó una copia en este dispositivo. Funciona sin internet.',
+  howSerious: '¿Qué tan grave es?', whichShelter: '¿Qué refugio?', howMuchRoom: '¿Cuánto espacio queda?',
+  reviewUpdate: 'Revisar actualización', residentsWillSee: 'Los residentes verán:',
+  dangerWarningPrefix: 'Esto alertará a todos en', dangerWarningSuffix: 'de inmediato.', edit: 'Editar',
 }
 
 const REPORT_TYPES = {
